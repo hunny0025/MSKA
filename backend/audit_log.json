@@ -195,5 +195,173 @@
     "action": "user.login",
     "target": "usr_117b7f0b0522",
     "details": {}
+  },
+  {
+    "id": "audit_048e98459dd2",
+    "timestamp": "2026-08-07T21:46:31",
+    "actor": "QA Administrator",
+    "role": "QA Admin",
+    "action": "user.login",
+    "target": "usr_c1c9ccc985e6",
+    "details": {}
+  },
+  {
+    "id": "audit_c908041c9c33",
+    "timestamp": "2026-08-07T21:47:04",
+    "actor": "QA Administrator",
+    "role": "QA Admin",
+    "action": "user.login",
+    "target": "usr_c1c9ccc985e6",
+    "details": {}
+  },
+  {
+    "id": "audit_0f5a20187d68",
+    "timestamp": "2026-08-07T21:54:55",
+    "actor": "QA Administrator",
+    "role": "QA Admin",
+    "action": "user.login",
+    "target": "usr_c1c9ccc985e6",
+    "details": {}
+  },
+  {
+    "id": "audit_e6f8cb5cafda",
+    "timestamp": "2026-08-07T22:55:41",
+    "actor": "QA Administrator",
+    "role": "QA Admin",
+    "action": "user.login",
+    "target": "usr_c1c9ccc985e6",
+    "details": {}
+  },
+  {
+    "id": "audit_d0f6bf81d87e",
+    "timestamp": "2026-08-07T22:59:05",
+    "actor": "QA Administrator",
+    "role": "QA Admin",
+    "action": "user.login",
+    "target": "usr_c1c9ccc985e6",
+    "details": {}
+  },
+  {
+    "id": "audit_3ab6786b5af3",
+    "timestamp": "2026-08-07T22:59:59",
+    "actor": "QA Administrator",
+    "role": "QA Admin",
+    "action": "user.login",
+    "target": "usr_c1c9ccc985e6",
+    "details": {}
+  },
+  {
+    "id": "audit_bb281c65855e",
+    "timestamp": "2026-08-07T23:07:48",
+    "actor": "QA Administrator",
+    "role": "QA Admin",
+    "action": "user.login",
+    "target": "usr_c1c9ccc985e6",
+    "details": {}
+  },
+  {
+    "id": "audit_369d96924297",
+    "timestamp": "2026-08-07T23:09:42",
+    "actor": "QA Administrator",
+    "role": "QA Admin",
+    "action": "document.uploaded",
+    "target": "doc_82a1b29021e943d7b951a6d047a987c3",
+    "details": {
+      "name": "241371360031_Bachelor_of_Technology_Computer_Science_and_Engineering__Artificial_Intelligence_and_Machine_Learning___YearSession_2024-2025-May_REGULAR_Term_2_Grade_card (1).pdf",
+      "approval_state": "Approved",
+      "model": "Model 1",
+      "team": "Engineering Team 1",
+      "category": "New Parts Details"
+    }
+  },
+  {
+    "id": "audit_adcc57a9db7d",
+    "timestamp": "2026-08-07T23:09:59",
+    "actor": "QA Administrator",
+    "role": "QA Admin",
+    "action": "document.uploaded",
+    "target": "doc_ad2f17195f244dd0bf892ab07b13b906",
+    "details": {
+      "name": "Respond_Basket_2025.pdf",
+      "approval_state": "Approved",
+      "model": "Model 1",
+      "team": "Engineering Team 1",
+      "category": "New Parts Details"
+    }
+  },
+  {
+    "id": "audit_627c79c98a47",
+    "timestamp": "2026-08-07T23:10:26",
+    "actor": "QA Administrator",
+    "role": "QA Admin",
+    "action": "document.uploaded",
+    "target": "doc_01d06976da264d7d87a97a65742abb1b",
+    "details": {
+      "name": "Hunny_Sharma_Transcript_Sem1_Sem2.pdf",
+      "approval_state": "Approved",
+      "model": "Model 1",
+      "team": "Engineering Team 1",
+      "category": "New Parts Details"
+    }
+  },
+  {
+    "id": "audit_7b1222997e54",
+    "timestamp": "2026-08-07T23:12:08",
+    "actor": "QA Administrator",
+    "role": "QA Admin",
+    "action": "document.uploaded",
+    "target": "doc_d021b4f5fd9b487282623804ef975384",
+    "details": {
+      "name": "Ms. Vijayshree Costing  - R1.pdf",
+      "approval_state": "Approved",
+      "model": "Model 1",
+      "team": "Engineering Team 1",
+      "category": "New Parts Details"
+    }
+  },
+  {
+    "id": "audit_2da05a6b1677",
+    "timestamp": "2026-08-07T23:14:00",
+    "actor": "QA Administrator",
+    "role": "QA Admin",
+    "action": "user.login",
+    "target": "usr_c1c9ccc985e6",
+    "details": {}
+  },
+  {
+    "id": "audit_e57b19adccd7",
+    "timestamp": "2026-08-07T23:28:05",
+    "actor": "QA Administrator",
+    "role": "QA Admin",
+    "action": "user.login",
+    "target": "usr_c1c9ccc985e6",
+    "details": {}
+  },
+  {
+    "id": "audit_97297da1bbbd",
+    "timestamp": "2026-08-10T20:50:23",
+    "actor": "QA Administrator",
+    "role": "QA Admin",
+    "action": "user.login",
+    "target": "usr_c1c9ccc985e6",
+    "details": {}
+  },
+  {
+    "id": "audit_cfad9ddfad75",
+    "timestamp": "2026-08-10T20:51:36",
+    "actor": "QA Administrator",
+    "role": "QA Admin",
+    "action": "user.login",
+    "target": "usr_c1c9ccc985e6",
+    "details": {}
+  },
+  {
+    "id": "audit_3a98d4098aa7",
+    "timestamp": "2026-08-10T20:54:48",
+    "actor": "QA Administrator",
+    "role": "QA Admin",
+    "action": "user.login",
+    "target": "usr_c1c9ccc985e6",
+    "details": {}
   }
 ]

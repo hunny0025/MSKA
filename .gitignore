@@ -59,3 +59,4 @@ logs/
 alembic/versions/*.pyc
 .vercel
 .env*
+backend/uploads/*.pdf

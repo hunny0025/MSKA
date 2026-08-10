@@ -265,6 +265,17 @@
   }
   #sendBtn:hover { background: var(--blue-700); }
 
+  /* --- Quick-Start Cards (Blinkit style) --- */
+  .chat-quick-start { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; padding: 32px 20px; animation: qsFadeIn .45s ease; }
+  @keyframes qsFadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+  .chat-quick-start .qs-greeting { font-size: 22px; font-weight: 700; color: #f1f5f9; margin-bottom: 6px; }
+  .chat-quick-start .qs-subtitle { font-size: 13.5px; color: #94a3b8; margin-bottom: 28px; }
+  .chat-quick-start .qs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; width: 100%; max-width: 600px; }
+  .chat-quick-start .qs-card { background: rgba(30,41,59,.55); border: 1px solid rgba(255,255,255,.08); border-radius: 14px; padding: 16px 18px; cursor: pointer; text-align: left; transition: border-color .2s, transform .15s, box-shadow .2s; }
+  .chat-quick-start .qs-card:hover { border-color: rgba(96,165,250,.45); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(37,99,235,.12); }
+  .chat-quick-start .qs-card .qs-icon { font-size: 20px; margin-bottom: 8px; display: block; }
+  .chat-quick-start .qs-card .qs-label { font-size: 13.5px; font-weight: 600; color: #e2e8f0; line-height: 1.4; }
+
   .quick-chips { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; }
   .chip {
     background: var(--blue-100); color: var(--blue-700); border: 1px solid var(--border);
@@ -627,14 +638,16 @@
     <div class="nav-section-label" style="padding-top: 0; padding-bottom: 4px;">Tools &amp; Management</div>
     <div style="display: flex; flex-direction: column; gap: 2px; margin-bottom: 16px;">
       <button class="nav-item active" data-page="dashboard"><span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9"></rect><rect x="14" y="3" width="7" height="5"></rect><rect x="14" y="12" width="7" height="9"></rect><rect x="3" y="16" width="7" height="5"></rect></svg></span> Dashboard</button>
+      <button class="nav-item" data-page="workspace"><span class="icon">☆</span> My Workspace</button>
       <button class="nav-item" data-page="chat"><span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg></span> AI Chat</button>
-      <button class="nav-item" data-page="departments"><span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg></span> Departments</button>
-      <button class="nav-item" data-page="documents"><span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg></span> Documents</button>
-      <button class="nav-item role-upload-only" data-page="data-entry" hidden><span class="icon">↑</span> Data Entry</button>
       <button class="nav-item" data-page="faqs"><span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M9.1 9a3 3 0 1 1 5.8 1c0 2-3 2-3 4"></path><line x1="12" y1="18" x2="12.01" y2="18"></line></svg></span> FAQs</button>
       <button class="nav-item" data-page="search"><span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></span> Search</button>
-      <button class="nav-item" data-page="workspace"><span class="icon">☆</span> My Workspace</button>
+      <button class="nav-item" data-page="documents"><span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg></span> Documents</button>
+      <button class="nav-item" data-page="departments"><span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 1 0 7.75"></path></svg></span> Departments</button>
       <button class="nav-item" data-page="projects"><span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg></span> Projects</button>
+      <button class="nav-item role-upload-only" data-page="data-entry" hidden><span class="icon">↑</span> Data Entry</button>
+      <button class="nav-item" data-page="kpi"><span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg></span> KPI Documentation</button>
+      <button class="nav-item" data-page="legal"><span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg></span> Legal &amp; Policies</button>
     </div>
 
     <div style="border-top: 1px solid #f1f5f9; padding-top: 12px; display: flex; flex-direction: column; flex: 1; min-height: 0;">
@@ -691,9 +704,96 @@
           <div id="continueWorking"></div>
         </section>
         <section class="dashboard-widget" data-widget="files" draggable="true">
-          <div class="widget-heading"><div><h3>Recently added files</h3><p>Latest approved QA documents.</p></div><span class="drag-handle" title="Drag to rearrange">⠿</span></div>
+          <div class="widget-heading" style="display: flex; justify-content: space-between; align-items: flex-start;">
+            <div>
+              <h3>Recently added files</h3>
+              <p>Latest approved QA documents.</p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <button type="button" id="headerViewAllDocsBtn" style="background: rgba(37, 99, 235, 0.1); border: 1px solid rgba(37, 99, 235, 0.25); color: #60a5fa; font-size: 12px; font-weight: 600; padding: 4px 12px; border-radius: 6px; cursor: pointer; display: flex; align-items: center; gap: 4px; transition: background 0.15s ease;">
+                <span>+ More Documents</span> →
+              </button>
+              <span class="drag-handle" title="Drag to rearrange">⠿</span>
+            </div>
+          </div>
           <div id="dashboardFilePreview"></div>
         </section>
+      </div>
+    </section>
+
+    <!-- KPI DOCUMENTATION -->
+    <section class="page" id="page-kpi">
+      <div class="page-header" style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 24px;">
+        <div>
+          <h1>KPI Documentation</h1>
+          <p>Business rules used to determine and interpret every Mizenboshi dashboard KPI.</p>
+        </div>
+        <div style="background: rgba(34, 197, 94, 0.1); border: 1px solid rgba(34, 197, 94, 0.25); color: #22c55e; padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 600; display: flex; align-items: center; gap: 6px;">
+          <span style="width: 7px; height: 7px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 8px rgba(34, 197, 94, 0.6);"></span>
+          Mizenboshi KPI handbook
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 240px 1fr; gap: 24px;">
+        <!-- Left Column: On This Page -->
+        <div style="background: var(--card-bg, rgba(30, 41, 59, 0.5)); border: 1px solid var(--border-color, rgba(255, 255, 255, 0.1)); border-radius: 14px; padding: 20px; height: fit-content;">
+          <div style="font-size: 11px; font-weight: 700; color: #94a3b8; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 16px;">ON THIS PAGE</div>
+          <div style="display: flex; flex-direction: column; gap: 8px;">
+            <div style="display: flex; align-items: center; gap: 12px; font-size: 13.5px; font-weight: 600; color: #60a5fa; padding: 8px; border-radius: 8px; background: rgba(37, 99, 235, 0.12);">
+              <span style="width: 24px; height: 24px; border-radius: 6px; background: rgba(37, 99, 235, 0.25); color: #60a5fa; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700;">1</span>
+              Determination method
+            </div>
+            <div style="display: flex; align-items: center; gap: 12px; font-size: 13.5px; font-weight: 500; color: #94a3b8; padding: 8px; border-radius: 8px;">
+              <span style="width: 24px; height: 24px; border-radius: 6px; background: rgba(148, 163, 184, 0.1); color: #94a3b8; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700;">2</span>
+              Live activity
+            </div>
+            <div style="display: flex; align-items: center; gap: 12px; font-size: 13.5px; font-weight: 500; color: #94a3b8; padding: 8px; border-radius: 8px;">
+              <span style="width: 24px; height: 24px; border-radius: 6px; background: rgba(148, 163, 184, 0.1); color: #94a3b8; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700;">3</span>
+              New systems &amp; priority
+            </div>
+            <div style="display: flex; align-items: center; gap: 12px; font-size: 13.5px; font-weight: 500; color: #94a3b8; padding: 8px; border-radius: 8px;">
+              <span style="width: 24px; height: 24px; border-radius: 6px; background: rgba(148, 163, 184, 0.1); color: #94a3b8; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700;">4</span>
+              Governance
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Main Content -->
+        <div style="background: var(--card-bg, rgba(30, 41, 59, 0.5)); border: 1px solid var(--border-color, rgba(255, 255, 255, 0.1)); border-radius: 14px; padding: 28px;">
+          <!-- Tags Header -->
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px;">
+            <span style="background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(255, 255, 255, 0.1); color: #cbd5e1; font-size: 12px; font-weight: 600; padding: 6px 12px; border-radius: 8px;">Process owner: QA</span>
+            <span style="background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(255, 255, 255, 0.1); color: #cbd5e1; font-size: 12px; font-weight: 600; padding: 6px 12px; border-radius: 8px;">Primary contributor: Engineering</span>
+            <span style="background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(255, 255, 255, 0.1); color: #cbd5e1; font-size: 12px; font-weight: 600; padding: 6px 12px; border-radius: 8px;">Review users: Production &amp; Parts Quality</span>
+            <span style="background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(255, 255, 255, 0.1); color: #cbd5e1; font-size: 12px; font-weight: 600; padding: 6px 12px; border-radius: 8px;">Scope: Active Mizenboshi models</span>
+          </div>
+
+          <!-- Description Paragraph -->
+          <p style="font-size: 14.5px; line-height: 1.65; color: #cbd5e1; margin-bottom: 28px;">
+            This handbook explains the business meaning of every KPI and the rules used to decide what is counted. Engineering declares change and new-system information, QA confirms its classification and review state, and approved results become visible to the wider organization.
+          </p>
+
+          <!-- 3 Steps Cards Grid -->
+          <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;">
+            <div style="border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; padding: 20px; background: rgba(15, 23, 42, 0.4);">
+              <div style="width: 28px; height: 28px; border-radius: 8px; background: rgba(37, 99, 235, 0.2); color: #60a5fa; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; margin-bottom: 14px;">1</div>
+              <h4 style="font-size: 14px; font-weight: 700; color: #f8fafc; margin-bottom: 8px;">Engineering declares the activity</h4>
+              <p style="font-size: 12.5px; line-height: 1.5; color: #94a3b8;">Engineering identifies the model, changed or new system, expected impact, priority proposal and supporting documents.</p>
+            </div>
+
+            <div style="border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; padding: 20px; background: rgba(15, 23, 42, 0.4);">
+              <div style="width: 28px; height: 28px; border-radius: 8px; background: rgba(37, 99, 235, 0.2); color: #60a5fa; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; margin-bottom: 14px;">2</div>
+              <h4 style="font-size: 14px; font-weight: 700; color: #f8fafc; margin-bottom: 8px;">QA verifies the classification</h4>
+              <p style="font-size: 12.5px; line-height: 1.5; color: #94a3b8;">QA checks whether the item is genuinely new, confirms Priority 1–4, and records the review and approval status.</p>
+            </div>
+
+            <div style="border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; padding: 20px; background: rgba(15, 23, 42, 0.4);">
+              <div style="width: 28px; height: 28px; border-radius: 8px; background: rgba(37, 99, 235, 0.2); color: #60a5fa; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; margin-bottom: 14px;">3</div>
+              <h4 style="font-size: 14px; font-weight: 700; color: #f8fafc; margin-bottom: 8px;">The KPI is included</h4>
+              <p style="font-size: 12.5px; line-height: 1.5; color: #94a3b8;">An item is counted only in the model, priority and workflow stage confirmed by the agreed Mizenboshi review rules.</p>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -722,6 +822,17 @@
         <div class="message bot">
           <div class="avatar bot-avatar">MA</div>
           <div class="bubble">Welcome to Mizenboshi Assistant. Select QA to begin.</div>
+        </div>
+        <div class="chat-quick-start" id="chatQuickStart">
+          <div class="qs-greeting">👋 How can I help you today?</div>
+          <div class="qs-subtitle">Pick a topic to get started, or type your own question below.</div>
+          <div class="qs-grid">
+            <button class="qs-card" data-qs="What is the current project timeline and key milestones?"><span class="qs-icon">📅</span><span class="qs-label">What is the current project timeline?</span></button>
+            <button class="qs-card" data-qs="What are the latest QA approval status updates?"><span class="qs-icon">✅</span><span class="qs-label">Check QA approval status updates</span></button>
+            <button class="qs-card" data-qs="What documents are pending review?"><span class="qs-icon">📄</span><span class="qs-label">Which documents are pending review?</span></button>
+            <button class="qs-card" data-qs="What are the KPI targets for this quarter?"><span class="qs-icon">📊</span><span class="qs-label">What are the KPI targets this quarter?</span></button>
+            <button class="qs-card" data-qs="Who are the department contacts and their roles?"><span class="qs-icon">👥</span><span class="qs-label">Department contacts &amp; roles</span></button>
+          </div>
         </div>
       </div>
       <div class="chat-composer">
@@ -1085,6 +1196,7 @@ document.querySelectorAll(".nav-item").forEach(btn => {
 
 // ---------- Load KB Data from Backend ----------
 async function loadKb() {
+  if (!portalToken) return;
   try {
     const res = await fetch(`${API_BASE}/api/qa`, { headers: portalAuthHeaders() });
     if (!res.ok) throw new Error("Failed to fetch QA data");
@@ -1564,15 +1676,8 @@ window.handleFeedback = async function(msgId, rating) {
   msg.feedbackSubmitted = true;
   sessionStorage.setItem("chat_history", JSON.stringify(chatHistory));
   
-  // Disable buttons in UI
   const msgEl = document.querySelector(`[data-msg-id="${msgId}"]`);
-  if (msgEl) {
-    const actionsEl = msgEl.querySelector(".bubble-actions");
-    if (actionsEl) {
-      actionsEl.innerHTML = `<span style="font-size: 11px; opacity: 0.6;">Thank you for your feedback!</span>`;
-    }
-  }
-  
+
   // Submit feedback rating to backend gaps log
   try {
     await fetch(`${API_BASE}/api/feedback`, {
@@ -1589,9 +1694,42 @@ window.handleFeedback = async function(msgId, rating) {
     console.error("Failed to submit feedback rating:", err);
   }
 
-  // Directly show escalation if user downvotes
-  if (rating === "down") {
-    showEscalationUI();
+  if (rating === "up") {
+    if (msgEl) {
+      const actionsEl = msgEl.querySelector(".bubble-actions") || msgEl.querySelector(".message-actions");
+      if (actionsEl) {
+        actionsEl.innerHTML = `<span style="font-size: 11px; opacity: 0.6;">Thank you for your feedback!</span>`;
+      }
+    }
+  } else if (rating === "down") {
+    if (msg._isRetry) {
+      // This is already a retry answer — show "Raise a ticket"
+      if (msgEl) {
+        const actionsEl = msgEl.querySelector(".bubble-actions") || msgEl.querySelector(".message-actions");
+        if (actionsEl) {
+          actionsEl.innerHTML = `<span style="font-size: 11px; color: #f59e0b;">Sorry we couldn\u2019t help.</span> <button class="message-action" type="button" style="color:#3b82f6;font-weight:600;cursor:pointer;border:1px solid #3b82f6;border-radius:6px;padding:3px 10px;font-size:11px;background:rgba(59,130,246,0.08);margin-left:6px;" onclick="this.disabled=true;this.textContent='Opening...';showEscalationUI();">Raise a ticket</button>`;
+        }
+      }
+    } else if (msg.queryText) {
+      // First "Not helpful" — auto-retry with a different answer
+      if (msgEl) {
+        const actionsEl = msgEl.querySelector(".bubble-actions") || msgEl.querySelector(".message-actions");
+        if (actionsEl) {
+          actionsEl.innerHTML = `<span style="font-size: 11px; color: #f59e0b;">Let me try a different answer\u2026</span>`;
+        }
+      }
+      // Send the same question again; mark the next bot answer as a retry
+      window._pendingRetryFlag = true;
+      sendMessage(msg.queryText);
+    } else {
+      // No queryText to retry — show ticket directly
+      if (msgEl) {
+        const actionsEl = msgEl.querySelector(".bubble-actions") || msgEl.querySelector(".message-actions");
+        if (actionsEl) {
+          actionsEl.innerHTML = `<span style="font-size: 11px; color: #f59e0b;">Sorry about that.</span> <button class="message-action" type="button" style="color:#3b82f6;font-weight:600;cursor:pointer;border:1px solid #3b82f6;border-radius:6px;padding:3px 10px;font-size:11px;background:rgba(59,130,246,0.08);margin-left:6px;" onclick="this.disabled=true;this.textContent='Opening...';showEscalationUI();">Raise a ticket</button>`;
+        }
+      }
+    }
   }
 };
 
@@ -1676,8 +1814,10 @@ async function sendMessage(text) {
         meta: metaInfo,
         queryText: query,
         feedbackSubmitted: false,
-        isEscalation: false
+        isEscalation: false,
+        _isRetry: !!window._pendingRetryFlag
       });
+      window._pendingRetryFlag = false;
       sessionStorage.setItem("chat_history", JSON.stringify(chatHistory));
       
       addMessageUI(data.answer, "bot", metaInfo, botMsgId, false, true);
@@ -1695,10 +1835,7 @@ async function sendMessage(text) {
       sessionStorage.setItem("recent_conversations", JSON.stringify(recentConversations));
       renderRecentConversations();
       
-      // Escalate if confidence is low
-      if (isLowConfidence) {
-        showEscalationUI();
-      }
+      // Low confidence is now handled by user feedback flow (2 x "Not helpful")
       
       if (sendBtn) sendBtn.disabled = false;
       if (chatInput) {
@@ -1868,10 +2005,7 @@ function renderEscalationUI(escalId) {
           <input type="email" id="escalEmail_${escalId}" placeholder="e.g. shiivanshi@example.com" style="padding: 6px; font-size: 12.5px; border-radius: var(--radius-sm); border: 1px solid var(--border); outline: none;">
         </div>
 
-        <div style="display: flex; flex-direction: column; gap: 4px;">
-          <label for="escalPhone_${escalId}" style="font-size: 10.5px; font-weight: 600; color: var(--grey-text);">Phone Number:</label>
-          <input type="tel" id="escalPhone_${escalId}" placeholder="e.g. 9876543210" style="padding: 6px; font-size: 12.5px; border-radius: var(--radius-sm); border: 1px solid var(--border); outline: none;">
-        </div>
+
 
         <button id="escalBtn_${escalId}" onclick="escalateQuery('${escalId}')" style="background: var(--blue-600); color: white; border: none; padding: 8px 12px; border-radius: var(--radius-sm); font-weight: 600; font-size: 12.5px; cursor: pointer; margin-top: 4px; transition: background 0.15s ease;">Submit Support Request</button>
       </div>
@@ -1886,17 +2020,15 @@ window.escalateQuery = async function(escalId) {
   const select = document.getElementById(`escalSelect_${escalId}`);
   const nameInput = document.getElementById(`escalName_${escalId}`);
   const emailInput = document.getElementById(`escalEmail_${escalId}`);
-  const phoneInput = document.getElementById(`escalPhone_${escalId}`);
   
-  if (!select || !nameInput || !emailInput || !phoneInput) return;
+  if (!select || !nameInput || !emailInput) return;
   
   const deptName = select.value;
   const name = nameInput.value.trim();
   const email = emailInput.value.trim();
-  const phone = phoneInput.value.trim();
   
-  if (!name || !email || !phone) {
-    alert("Please fill in all contact details (Name, Email, Phone) so an advisor can contact you.");
+  if (!name || !email) {
+    alert("Please fill in all contact details (Name, Email) so an advisor can contact you.");
     return;
   }
   
@@ -1908,7 +2040,6 @@ window.escalateQuery = async function(escalId) {
   }
   nameInput.disabled = true;
   emailInput.disabled = true;
-  phoneInput.disabled = true;
   select.disabled = true;
 
   // Retrieve last user query
@@ -1924,7 +2055,7 @@ window.escalateQuery = async function(escalId) {
       body: JSON.stringify({
         name: name,
         email: email,
-        phone: phone,
+        phone: "",
         query: queryText,
         department: deptName
       })
@@ -1940,7 +2071,7 @@ window.escalateQuery = async function(escalId) {
       chatHistory[escalIndex].dept = deptName;
       chatHistory[escalIndex].userName = name;
       chatHistory[escalIndex].userEmail = email;
-      chatHistory[escalIndex].userPhone = phone;
+      chatHistory[escalIndex].userPhone = "";
       sessionStorage.setItem("chat_history", JSON.stringify(chatHistory));
     }
     
@@ -1951,7 +2082,7 @@ window.escalateQuery = async function(escalId) {
         box.innerHTML = `
           <div style="background: var(--blue-100); color: var(--blue-700); padding: 12px; border-radius: var(--radius-sm); font-size: 13px; line-height: 1.45; font-weight: 500;">
             <strong>Request Submitted Successfully!</strong><br>
-            Thank you, ${escapeHtml(name)}. Your ticket has been logged with the <strong>${escapeHtml(deptName)}</strong> department. An advisor will reach out to you at <strong>${escapeHtml(email)}</strong> or <strong>${escapeHtml(phone)}</strong> shortly.
+            Thank you, ${escapeHtml(name)}. Your ticket has been logged with the <strong>${escapeHtml(deptName)}</strong> department. An advisor will reach out to you at <strong>${escapeHtml(email)}</strong> shortly.
           </div>
         `;
       }
@@ -2813,15 +2944,30 @@ loadKb = async function() {
 function renderDashboardFiles() {
   const container = document.getElementById("dashboardFilePreview");
   if (!container) return;
-  const recentFiles = [...mzDocuments]
-    .sort((a, b) => (b.uploaded_at || "").localeCompare(a.uploaded_at || ""))
-    .slice(0, 4);
+  const allSorted = [...mzDocuments]
+    .sort((a, b) => (b.uploaded_at || "").localeCompare(a.uploaded_at || ""));
+  const recentFiles = allSorted.slice(0, 4);
+  const remaining = allSorted.length - recentFiles.length;
+  const moreHtml = remaining > 0
+    ? `<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px;margin-top:8px;background:rgba(37,99,235,0.06);border:1px solid rgba(37,99,235,0.15);border-radius:10px;cursor:pointer;" id="dashboardViewAllDocs">
+        <span style="font-size:12.5px;color:#94a3b8;">+ <strong style="color:#60a5fa;">${remaining} more document${remaining > 1 ? "s" : ""}</strong> available in the library</span>
+        <span style="font-size:12px;font-weight:600;color:#60a5fa;">View all documents →</span>
+      </div>`
+    : "";
   container.innerHTML = recentFiles.length
-    ? `<div class="dashboard-file-grid">${recentFiles.map(renderDocumentRow).join("")}</div>`
+    ? `<div class="dashboard-file-grid">${recentFiles.map(renderDocumentRow).join("")}</div>${moreHtml}`
     : `<div style="font-size:13px;color:var(--grey-text)">No files are available yet.</div>`;
   container.querySelectorAll("[data-preview-id]").forEach(button => button.addEventListener("click", () => {
     openDocumentPreview(button.dataset.previewId);
   }));
+  // Navigate to Documents page on "+ X more" click
+  document.getElementById("dashboardViewAllDocs")?.addEventListener("click", () => {
+    document.querySelector('.nav-item[data-page="documents"]')?.click();
+  });
+  // Navigate to Documents page on header "+ More Documents" button
+  document.getElementById("headerViewAllDocsBtn")?.addEventListener("click", () => {
+    document.querySelector('.nav-item[data-page="documents"]')?.click();
+  });
 }
 
 function renderUserFaqs(query = "") {
@@ -3127,6 +3273,17 @@ renderChatHistory = function() {
   chatWindow.innerHTML = chatHistory.map(renderModernChatMessage).join("");
   bindChatSourceCards();
   setChatInputDisabled(false);
+  // Show quick-start cards when only the welcome message exists
+  const qs = document.getElementById("chatQuickStart");
+  if (chatHistory.length <= 1) {
+    if (!qs) {
+      const qsHTML = `<div class="chat-quick-start" id="chatQuickStart"><div class="qs-greeting">👋 How can I help you today?</div><div class="qs-subtitle">Pick a topic to get started, or type your own question below.</div><div class="qs-grid"><button class="qs-card" data-qs="What is the current project timeline and key milestones?"><span class="qs-icon">📅</span><span class="qs-label">What is the current project timeline?</span></button><button class="qs-card" data-qs="What are the latest QA approval status updates?"><span class="qs-icon">✅</span><span class="qs-label">Check QA approval status updates</span></button><button class="qs-card" data-qs="What documents are pending review?"><span class="qs-icon">📄</span><span class="qs-label">Which documents are pending review?</span></button><button class="qs-card" data-qs="What are the KPI targets for this quarter?"><span class="qs-icon">📊</span><span class="qs-label">What are the KPI targets this quarter?</span></button><button class="qs-card" data-qs="Who are the department contacts and their roles?"><span class="qs-icon">👥</span><span class="qs-label">Department contacts & roles</span></button></div></div>`;
+      chatWindow.insertAdjacentHTML("beforeend", qsHTML);
+    }
+    chatWindow.querySelectorAll(".qs-card").forEach(card => card.onclick = () => { document.getElementById("chatQuickStart")?.remove(); sendMessage(card.dataset.qs); });
+  } else if (qs) {
+    qs.remove();
+  }
   chatWindow.scrollTop = chatWindow.scrollHeight;
 };
 
@@ -3298,8 +3455,10 @@ sendMessage = async function(text) {
       citations:context.citations || [],
       matched_question:context.matched_question,
       feedbackSubmitted:false,
-      isEscalation:false
+      isEscalation:false,
+      _isRetry: !!window._pendingRetryFlag
     };
+    window._pendingRetryFlag = false;
     chatHistory.push(botMessage);
     sessionStorage.setItem("chat_history", JSON.stringify(chatHistory));
     renderChatHistory();
@@ -3823,7 +3982,7 @@ loadKb().then(restoreWorkspaceState);
     bindWorkspaceDocuments(savedTarget);bindWorkspaceDocuments(recentTarget);
     document.getElementById("followedScopes").innerHTML=followed.length?`<div class="scope-pills">${followed.map(item=>`<span class="scope-pill">${escapeHtml(item.value)}<button type="button" data-remove-follow="${escapeHtml(item.type)}:${escapeHtml(item.value)}" aria-label="Unfollow">×</button></span>`).join("")}</div>`:`<div class="workspace-empty">Follow a model, team, or category for quick access.</div>`;
     document.querySelectorAll("[data-remove-follow]").forEach(button=>button.onclick=()=>{writeJson("mizenboshi_followed_scopes",followed.filter(item=>`${item.type}:${item.value}`!==button.dataset.removeFollow));renderWorkspace()});
-    document.getElementById("workspaceCollections").innerHTML=collections.length?`<div class="collection-list">${collections.map(collection=>`<div class="collection-row"><span class="collection-icon">□</span><span class="collection-copy"><span class="collection-name">${escapeHtml(collection.name)}</span><span class="collection-count">${collection.documentIds.length} document${collection.documentIds.length===1?"":"s"}</span></span><button type="button" data-open-collection="${escapeHtml(collection.id)}">Open</button><button type="button" data-delete-collection="${escapeHtml(collection.id)}">Delete</button></div>`).join("")}</div>`:`<div class="workspace-empty">Create a collection to organize documents for a review.</div>`;
+    document.getElementById("workspaceCollections").innerHTML=collections.length?`<div class="collection-list">${collections.map(collection=>`<div class="collection-row"><span class="collection-icon">□</span><span class="collection-copy"><span class="collection-name">${escapeHtml(collection.name)}</span><span class="collection-count">${collection.documentIds.length} document${collection.documentIds.length===1?"":"s"}</span></span><button type="button" data-open-collection="${escapeHtml(collection.id)}">Open</button><button type="button" data-delete-collection="${escapeHtml(collection.id)}">Remove</button></div>`).join("")}</div>`:`<div class="workspace-empty">Create a collection to organize documents for a review.</div>`;
     document.querySelectorAll("[data-open-collection]").forEach(button=>button.onclick=()=>showCollection(button.dataset.openCollection));
     document.querySelectorAll("[data-delete-collection]").forEach(button=>button.onclick=()=>{writeJson("mizenboshi_collections",collections.filter(item=>item.id!==button.dataset.deleteCollection));renderWorkspace()});
     document.getElementById("workspaceSavedAnswers").innerHTML=answers.length?answers.map(answer=>`<div class="saved-answer-row"><div class="saved-answer-question">${escapeHtml(answer.queryText||answer.matched_question||"Saved QA answer")}</div><div class="saved-answer-text">${escapeHtml(answer.text||"")}</div><div class="saved-answer-actions"><button type="button" data-copy-answer="${escapeHtml(answer.id)}">Copy</button><button type="button" data-remove-answer="${escapeHtml(answer.id)}">Remove</button></div></div>`).join(""):`<div class="workspace-empty">Use “Save answer” in AI Chat to keep useful responses.</div>`;
@@ -3846,7 +4005,40 @@ loadKb().then(restoreWorkspaceState);
 </script>
 <script>
 (() => {
-  document.body.insertAdjacentHTML("beforeend",`<div class="portal-auth-gate" id="portalAuthGate"><form class="portal-login-card" id="portalLoginForm"><div class="portal-login-mark">M</div><h2>Sign in to Mizenboshi</h2><p>Your role controls document contribution and review access.</p><label>Username<input id="portalUsername" autocomplete="username" required></label><label>Password<input id="portalPassword" type="password" autocomplete="current-password" required></label><button type="submit">Sign in</button><div class="portal-login-error" id="portalLoginError"></div><p class="portal-role-note">Engineering and QA can submit documents. Production and Parts Quality have read-only access.</p></form></div>`);
+  document.body.insertAdjacentHTML("beforeend",`<div class="portal-auth-gate" id="portalAuthGate">
+    <form class="portal-login-card" id="portalLoginForm">
+      <div class="portal-login-mark">M</div>
+      <h2>Sign in to Mizenboshi</h2>
+      <p style="margin-bottom: 18px;">Choose your workspace and continue with your assigned access.</p>
+      
+      <div class="portal-workspace-tabs" style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; background: rgba(15, 23, 42, 0.4); padding: 4px; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; margin-bottom: 16px;">
+        <button type="button" class="portal-tab-btn active" style="padding: 10px; border-radius: 8px; font-weight: 600; border: none; background: #3b82f6; color: #ffffff; cursor: pointer;">Mizenboshi Portal</button>
+        <button type="button" class="portal-tab-btn" style="padding: 10px; border-radius: 8px; font-weight: 600; border: 1px solid rgba(255, 255, 255, 0.1); background: transparent; color: #94a3b8; cursor: pointer;" onclick="window.location.href='admin.html'">QAND Admin</button>
+      </div>
+
+      <div style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: #94a3b8; margin-bottom: 16px;">
+        <span style="width: 8px; height: 8px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 8px rgba(34, 197, 94, 0.6); flex-shrink:0;"></span>
+        <span>Knowledge access for Mizenboshi participants</span>
+      </div>
+
+      <label>Username<input id="portalUsername" autocomplete="username" required></label>
+      <label>Password<input id="portalPassword" type="password" autocomplete="current-password" required></label>
+      
+      <button type="submit" style="margin-top: 10px; padding: 12px; border-radius: 10px; background: #3b82f6; color: #ffffff; font-weight: 600; border: none; font-size: 14.5px; cursor: pointer;">Open Mizenboshi Portal</button>
+      
+      <div class="portal-login-error" id="portalLoginError"></div>
+      
+      <p class="portal-role-note" style="margin-top: 18px; padding: 12px; background: rgba(15, 23, 42, 0.4); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 10px; font-size: 12.5px; color: #94a3b8; line-height: 1.45;">Engineering and QA can contribute documents. Production and Parts Quality can securely review approved knowledge.</p>
+
+      <div style="display: flex; justify-content: center; gap: 14px; font-size: 11.5px; color: #64748b; margin-top: 20px; flex-wrap: wrap;">
+        <a href="#" style="color: #94a3b8; text-decoration: none;">Terms</a>
+        <a href="#" style="color: #94a3b8; text-decoration: none;">Privacy</a>
+        <a href="#" style="color: #94a3b8; text-decoration: none;">Acceptable Use</a>
+        <a href="#" style="color: #94a3b8; text-decoration: none;">AI Notice</a>
+        <a href="#" style="color: #94a3b8; text-decoration: none;">Cookies &amp; Storage</a>
+      </div>
+    </form>
+  </div>`);
   const gate=document.getElementById("portalAuthGate"),form=document.getElementById("portalLoginForm"),error=document.getElementById("portalLoginError");
   const showGate=message=>{document.documentElement.classList.add("portal-auth-pending");gate.classList.add("open");if(message){error.textContent=message;error.style.display="block"}};
   const hideGate=()=>{gate.classList.remove("open");document.documentElement.classList.remove("portal-auth-pending");error.style.display="none"};

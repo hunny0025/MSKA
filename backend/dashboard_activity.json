@@ -128,5 +128,60 @@
     "timestamp": "2026-07-27T00:26:47",
     "query": "What is included in a design review of new parts?",
     "document_grounded": true
+  },
+  {
+    "timestamp": "2026-08-07T23:01:54",
+    "query": "Where can Engineering Team 1 find the new systems document?",
+    "document_grounded": true
+  },
+  {
+    "timestamp": "2026-08-07T23:07:57",
+    "query": "What documents are pending review?",
+    "document_grounded": true
+  },
+  {
+    "timestamp": "2026-08-07T23:10:46",
+    "query": "What documents are pending review?",
+    "document_grounded": true
+  },
+  {
+    "timestamp": "2026-08-07T23:11:02",
+    "query": "What documents are pending review?",
+    "document_grounded": true
+  },
+  {
+    "timestamp": "2026-08-07T23:12:51",
+    "query": "What are the latest QA approval status updates?",
+    "document_grounded": true
+  },
+  {
+    "timestamp": "2026-08-07T23:14:15",
+    "query": "What documents are pending review?",
+    "document_grounded": true
+  },
+  {
+    "timestamp": "2026-08-07T23:15:28",
+    "query": "What is the current project timeline and key milestones?",
+    "document_grounded": true
+  },
+  {
+    "timestamp": "2026-08-07T23:18:21",
+    "query": "What documents are pending review?",
+    "document_grounded": true
+  },
+  {
+    "timestamp": "2026-08-07T23:18:23",
+    "query": "What documents are pending review?",
+    "document_grounded": true
+  },
+  {
+    "timestamp": "2026-08-10T20:52:23",
+    "query": "What is the project timeline?",
+    "document_grounded": true
+  },
+  {
+    "timestamp": "2026-08-10T20:52:32",
+    "query": "What is the project timeline?",
+    "document_grounded": true
   }
 ]
