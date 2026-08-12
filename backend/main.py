@@ -908,6 +908,18 @@ def update_document_approval(document_id: str, req: DocumentApprovalRequest, pri
 
 @app.get("/")
 def root():
+    index_path = Path(__file__).parent.parent / "frontend" / "index.html"
+    if index_path.exists():
+        return FileResponse(index_path)
+    return {
+        "status": "ok",
+        "message": "Mizenboshi QA Assistant API is running.",
+        "openai_enabled": bool(os.getenv("OPENAI_API_KEY", "").strip() and OpenAI is not None),
+    }
+
+
+@app.get("/api/health")
+def health():
     return {
         "status": "ok",
         "message": "Mizenboshi QA Assistant API is running.",
