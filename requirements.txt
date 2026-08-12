@@ -1,7 +1,10 @@
 fastapi
+uvicorn
 numpy
 openai
 pydantic
 pypdf
 python-dotenv
 python-multipart
+fastembed
+supabase

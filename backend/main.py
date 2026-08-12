@@ -26,6 +26,7 @@ from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException, status, Depends, UploadFile, File, Form
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, StreamingResponse
+from fastapi.staticfiles import StaticFiles
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from pydantic import BaseModel, Field
 import numpy as np
@@ -1817,6 +1818,14 @@ async def upload_pdf(file: UploadFile = File(...), principal: dict = Depends(req
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail=f"Error parsing PDF file: {str(e)}"
         )
+
+
+# ---------------------------------------------------------------------------
+# Mount Frontend Static Files (Single Web Service Deployment)
+# ---------------------------------------------------------------------------
+frontend_dir = Path(__file__).parent.parent / "frontend"
+if frontend_dir.exists():
+    app.mount("/", StaticFiles(directory=str(frontend_dir), html=True), name="frontend")
 
 
 if __name__ == "__main__":
